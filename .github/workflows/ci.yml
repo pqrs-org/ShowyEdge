@@ -2,9 +2,15 @@ name: ShowyEdge CI
 
 on:
   push:
+    paths: &ci_paths
+      - '**'
+      - '!.*'
+      - '.gitmodules'
+      - '.github/**'
     branches:
       - main
   pull_request:
+    paths: *ci_paths
 
 jobs:
   build:
