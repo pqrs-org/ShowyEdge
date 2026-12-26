@@ -5,7 +5,7 @@ struct DoubleTextField: View {
   // Specifying a formatter directly in a TextField makes it difficult to enter numbers less than 1.0.
   // Specifically, if a user wants to enter "0.2" and enters a value of "0.", the value becomes "0.0".
   // To avoid this, do not specify the formatter directly in the TextField, but use onChange to format the value.
-  @State private var text = ""
+  @State private var text: String
   @State private var error = false
 
   private let step: Double
@@ -22,7 +22,7 @@ struct DoubleTextField: View {
     width: CGFloat
   ) {
     _value = value
-    text = String(value.wrappedValue)
+    _text = State(initialValue: String(value.wrappedValue))
 
     self.step = step
     self.range = range
