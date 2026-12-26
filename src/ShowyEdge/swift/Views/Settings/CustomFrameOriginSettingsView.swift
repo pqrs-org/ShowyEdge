@@ -6,6 +6,7 @@ struct CustomFrameOriginSettingsView: View {
   @Binding var left: Double
 
   let step: Double
+  var positions = CustomFrameOrigin.corners
 
   var body: some View {
     Grid(alignment: .leadingFirstTextBaseline) {
@@ -14,7 +15,7 @@ struct CustomFrameOriginSettingsView: View {
           .gridColumnAlignment(.trailing)
 
         Picker(selection: $origin, label: Text("Position:")) {
-          ForEach(CustomFrameOrigin.allCases, id: \.rawValue) { origin in
+          ForEach(positions, id: \.rawValue) { origin in
             Text(originLabel(origin)).tag(origin.rawValue)
           }
         }
@@ -59,6 +60,8 @@ struct CustomFrameOriginSettingsView: View {
     switch CustomFrameOrigin(rawValue: origin) {
     case .upperRight, .lowerRight:
       return "Right:"
+    case .bottomCenter, .topCenter:
+      return "Horizontal Offset:"
     default:
       return "Left:"
     }
@@ -66,7 +69,7 @@ struct CustomFrameOriginSettingsView: View {
 
   private var verticalOffsetLabel: String {
     switch CustomFrameOrigin(rawValue: origin) {
-    case .lowerLeft, .lowerRight:
+    case .lowerLeft, .lowerRight, .bottomCenter:
       return "Lower:"
     default:
       return "Upper:"
@@ -83,6 +86,10 @@ struct CustomFrameOriginSettingsView: View {
       return "Upper-Right"
     case .lowerRight:
       return "Lower-Right"
+    case .bottomCenter:
+      return "Bottom Center"
+    case .topCenter:
+      return "Top Center"
     }
   }
 }
