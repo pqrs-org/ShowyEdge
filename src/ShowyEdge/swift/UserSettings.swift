@@ -10,13 +10,17 @@ enum CustomFrameOrigin: Int {
   case lowerLeft
   case upperRight
   case lowerRight
+  case bottomCenter
+  case topCenter
 
-  static let allCases: [CustomFrameOrigin] = [
+  static let corners: [CustomFrameOrigin] = [
     .upperLeft,
     .lowerLeft,
     .upperRight,
     .lowerRight,
   ]
+
+  static let framePositions = corners + [.bottomCenter, .topCenter]
 }
 
 enum CustomFrameUnit: Int {

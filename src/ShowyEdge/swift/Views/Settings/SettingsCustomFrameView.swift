@@ -62,7 +62,8 @@ struct SettingsCustomFrameView: View {
             origin: $userSettings.customFrameOrigin,
             top: $userSettings.customFrameTop,
             left: $userSettings.customFrameLeft,
-            step: 100
+            step: 100,
+            positions: CustomFrameOrigin.framePositions
           )
           .padding()
         }

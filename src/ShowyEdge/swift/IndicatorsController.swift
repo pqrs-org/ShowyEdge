@@ -361,21 +361,26 @@ class IndicatorsController {
   private func calculateCustomFrameOrigin(screenRect: CGRect, customFrameSize: CGSize)
     -> CGPoint
   {
+    let origin = CustomFrameOrigin(rawValue: userSettings.customFrameOrigin)
     var offset = CGPoint(
       x: CGFloat(userSettings.customFrameLeft),
       y: CGFloat(userSettings.customFrameTop)
     )
 
-    if userSettings.customFrameOrigin == CustomFrameOrigin.upperRight.rawValue
-      || userSettings.customFrameOrigin == CustomFrameOrigin.lowerRight.rawValue
-    {
+    switch origin {
+    case .upperRight, .lowerRight:
       offset.x = screenRect.size.width - offset.x - customFrameSize.width
+    case .bottomCenter, .topCenter:
+      offset.x += (screenRect.size.width - customFrameSize.width) / 2
+    default:
+      break
     }
 
-    if userSettings.customFrameOrigin == CustomFrameOrigin.upperLeft.rawValue
-      || userSettings.customFrameOrigin == CustomFrameOrigin.upperRight.rawValue
-    {
+    switch origin {
+    case .upperLeft, .upperRight, .topCenter:
       offset.y = screenRect.size.height - offset.y - customFrameSize.height
+    default:
+      break
     }
 
     return CGPoint(
