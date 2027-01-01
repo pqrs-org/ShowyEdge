@@ -1,5 +1,11 @@
 # Changelog
 
+## Beta
+
+- ⚡️ Improvements
+    - Updated the disk image with clearer instructions for dragging ShowyEdge to Applications.
+    - Migrated to Xcode's native project format and removed the XcodeGen and create-dmg build dependencies.
+
 ## ShowyEdge 6.4.0
 
 - [📦 Download](https://github.com/pqrs-org/ShowyEdge/releases/download/v6.4.0/ShowyEdge-6.4.0.dmg)
