@@ -63,11 +63,3 @@ With an Apple Development identity, the app inside the DMG is signed for local t
 To build and notarize a distribution DMG, run `make notarized-dmg` with a Developer ID Application identity and a `notarytool` keychain profile. Use `NOTARY_PROFILE` to select a different profile from the default, `pqrs.org notarization`.
 
 Run `make test` to run the unit tests.
-
-### Formatting and DMG layout
-
-Run `make format` to format Swift, the Xcode project, and Markdown. It requires [Prettier](https://prettier.io/) on your PATH.
-
-Run `make -C files/dmg` after editing the [DMG layout](files/dmg/layout.json).
-
-If a previous checkout contains an XcodeGen-generated `src/ShowyEdge.xcodeproj/project.pbxproj`, run `make clean` once before building.
