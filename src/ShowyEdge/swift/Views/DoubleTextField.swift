@@ -22,18 +22,19 @@ struct DoubleTextField: View {
     width: CGFloat
   ) {
     _value = value
-
     self.step = step
     self.range = range
     self.width = width
     self.maximumFractionDigits = maximumFractionDigits
 
-    formatter = NumberFormatter()
+    let formatter = NumberFormatter()
     formatter.numberStyle = .decimal  // Use .decimal number style for double values
     formatter.minimum = NSNumber(value: range.lowerBound)
     formatter.maximum = NSNumber(value: range.upperBound)
     formatter.maximumFractionDigits = maximumFractionDigits
-    text = String(value.wrappedValue)
+    self.formatter = formatter
+    let currentValue = value.wrappedValue
+    text = formatter.string(for: currentValue) ?? String(currentValue)
   }
 
   var body: some View {
