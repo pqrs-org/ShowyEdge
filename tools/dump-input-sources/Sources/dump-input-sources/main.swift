@@ -33,7 +33,7 @@ if arguments.contains("--help") {
 }
 
 private let knownArguments: Set<String> = [
-  "--all-installed",
+  "--all-installed"
 ]
 
 private let unknownArguments = arguments.filter { !knownArguments.contains($0) }

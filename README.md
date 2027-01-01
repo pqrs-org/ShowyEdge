@@ -18,52 +18,56 @@ macOS 13 Ventura or later
 
 System Requirements:
 
-- macOS 26.0+
-- Xcode 26.0+
+- macOS 26.6+
+- Xcode 27.2+
 - Command Line Tools for Xcode
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-- [create-dmg](https://github.com/sindresorhus/create-dmg)
 
-### Steps
+### Get the source code
 
-1.  Get source code by executing a following command in Terminal.app.
+```shell
+git clone --depth 1 https://github.com/pqrs-org/ShowyEdge.git
+cd ShowyEdge
+git submodule update --init --recursive --depth 1
+```
 
-    ```shell
-    git clone --depth 1 https://github.com/pqrs-org/ShowyEdge.git
-    cd ShowyEdge
-    git submodule update --init --recursive --depth 1
-    ```
+### Prepare a code signing identity
 
-2.  Find your codesign identity if you have one.<br />
-    (Skip this step if you don't have your codesign identity.)
+For locally signed builds, you can create an **Apple Development** certificate with a free Apple Account.
 
-    ```shell
-    security find-identity -p codesigning -v | grep 'Developer ID Application'
-    ```
-
-    The result is as follows.
-
-    ```text
-    1) 8D660191481C98F5C56630847A6C39D95C166F22 "Developer ID Application: Fumihiko Takayama (G43BCU2T37)"
-    ```
-
-    Your codesign identity is `8D660191481C98F5C56630847A6C39D95C166F22` in the above case.
-
-3.  Set environment variable to use your codesign identity.<br />
-    (Skip this step if you don't have your codesign identity.)
+1.  Open **Xcode > Settings > Apple Accounts** and add your Apple Account.
+2.  Select the account, open **Manage Certificates**, and use the **+** button to create an **Apple Development** certificate.
+3.  In Terminal, list the available signing identities:
 
     ```shell
-    export PQRS_ORG_CODE_SIGN_IDENTITY=8D660191481C98F5C56630847A6C39D95C166F22
+    security find-identity -p codesigning -v
     ```
 
-4.  Build a package by executing a following command in Terminal.app.
+4.  Copy the hash next to your **Apple Development** identity and export it in the shell where you will build:
 
     ```shell
-    cd ShowyEdge
-    make clean all
+    export PQRS_ORG_CODE_SIGN_IDENTITY=YOUR_IDENTITY_HASH
     ```
 
-    Then, ShowyEdge-VERSION.dmg has been created in the current directory.
-    It's a distributable package.
+For public distribution and notarization, set the same variable to your **Developer ID Application** identity hash. [Apple Developer ID certificates](https://developer.apple.com/help/account/certificates/create-developer-id-certificates)
 
-    Note: If you don't have codesign identity, the dmg works only on your machine.
+### Build
+
+Run `make build` to build the app in `src/build/Release`. To create `ShowyEdge-VERSION.dmg` in the repository root, run:
+
+```shell
+make all
+```
+
+With an Apple Development identity, the app inside the DMG is signed for local testing.
+
+To build and notarize a distribution DMG, run `make notarized-dmg` with a Developer ID Application identity and a `notarytool` keychain profile. Use `NOTARY_PROFILE` to select a different profile from the default, `pqrs.org notarization`.
+
+Run `make test` to run the unit tests.
+
+### Formatting and DMG layout
+
+Run `make format` to format Swift, the Xcode project, and Markdown. It requires [Prettier](https://prettier.io/) on your PATH.
+
+Run `make -C files/dmg` after editing the [DMG layout](files/dmg/layout.json).
+
+If a previous checkout contains an XcodeGen-generated `src/ShowyEdge.xcodeproj/project.pbxproj`, run `make clean` once before building.

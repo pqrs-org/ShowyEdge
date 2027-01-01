@@ -1,0 +1,27 @@
+{
+  "title": "ShowyEdge",
+  "background": {
+    "symbol": "arrow.right",
+    "pointSize": 48,
+    "x": 330,
+    "y": 170,
+    "label": {
+      "text": "Drag to Applications",
+      "pointSize": 13,
+      "offsetY": 36
+    }
+  },
+  "icon-size": 160,
+  "format": "ULFO",
+  "window": {
+    "position": { "x": 100, "y": 100 },
+    "size": {
+      "width": 660,
+      "height": 400
+    }
+  },
+  "contents": [
+    { "x": 180, "y": 170, "type": "position", "path": "ShowyEdge.app" },
+    { "x": 480, "y": 170, "type": "link", "path": "/Applications" }
+  ]
+}

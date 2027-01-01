@@ -1,72 +1,57 @@
 import Foundation
-
-#if USE_SPARKLE
-  import Sparkle
-#endif
+import Sparkle
 
 @MainActor
 final class Updater: ObservableObject {
   static let shared = Updater()
 
-  #if USE_SPARKLE
-    private let updaterController: SPUStandardUpdaterController
-    private let delegate = SparkleDelegate()
-  #endif
+  private let updaterController: SPUStandardUpdaterController
+  private let delegate = SparkleDelegate()
 
   @Published var canCheckForUpdates = false
 
   init() {
-    #if USE_SPARKLE
-      updaterController = SPUStandardUpdaterController(
-        startingUpdater: true,
-        updaterDelegate: delegate,
-        userDriverDelegate: nil
-      )
+    updaterController = SPUStandardUpdaterController(
+      startingUpdater: true,
+      updaterDelegate: delegate,
+      userDriverDelegate: nil
+    )
 
-      updaterController.updater.clearFeedURLFromUserDefaults()
+    updaterController.updater.clearFeedURLFromUserDefaults()
 
-      updaterController.updater.publisher(for: \.canCheckForUpdates)
-        .assign(to: &$canCheckForUpdates)
-    #endif
+    updaterController.updater.publisher(for: \.canCheckForUpdates)
+      .assign(to: &$canCheckForUpdates)
   }
 
   func checkForUpdatesInBackground() {
-    #if USE_SPARKLE
-      delegate.includingBetaVersions = false
-      updaterController.updater.checkForUpdatesInBackground()
-    #endif
+    delegate.includingBetaVersions = false
+    updaterController.updater.checkForUpdatesInBackground()
   }
 
   func checkForUpdatesStableOnly() {
-    #if USE_SPARKLE
-      delegate.includingBetaVersions = false
-      updaterController.checkForUpdates(nil)
-    #endif
+    delegate.includingBetaVersions = false
+    updaterController.checkForUpdates(nil)
   }
 
   func checkForUpdatesWithBetaVersion() {
-    #if USE_SPARKLE
-      delegate.includingBetaVersions = true
-      updaterController.checkForUpdates(nil)
-    #endif
+    delegate.includingBetaVersions = true
+    updaterController.checkForUpdates(nil)
   }
 
-  #if USE_SPARKLE
-    private class SparkleDelegate: NSObject, SPUUpdaterDelegate,
-      SPUStandardUserDriverDelegate
-    {
-      var includingBetaVersions = false
+  private class SparkleDelegate: NSObject, SPUUpdaterDelegate,
+    SPUStandardUserDriverDelegate
+  {
+    var includingBetaVersions = false
 
-      func feedURLString(for updater: SPUUpdater) -> String? {
-        var url = "https://appcast.pqrs.org/showyedge-appcast.xml"
-        if includingBetaVersions {
-          url = "https://appcast.pqrs.org/showyedge-appcast-devel.xml"
-        }
-
-        print("feedURLString \(url)")
-
-        return url
+    func feedURLString(for updater: SPUUpdater) -> String? {
+      var url = "https://appcast.pqrs.org/showyedge-appcast.xml"
+      if includingBetaVersions {
+        url = "https://appcast.pqrs.org/showyedge-appcast-devel.xml"
       }
+
+      print("feedURLString \(url)")
+
+      return url
     }
-  #endif
+  }
 }

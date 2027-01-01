@@ -14,16 +14,16 @@ on:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: xcode-27
 
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 1
           submodules: recursive
-      - name: brew install
-        run: brew install xcodegen
-      - name: test
-        run: make test
-      - name: package
-        run: make clean build
+      - name: Select Xcode 27.2
+        run: sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
+      - name: Test
+        run: make test XCODEBUILD_FLAGS=CODE_SIGNING_ALLOWED=NO
+      - name: Build
+        run: make build XCODEBUILD_FLAGS=CODE_SIGNING_ALLOWED=NO
