@@ -12,3 +12,6 @@ PackConstructorInitializers: Never
 PackArguments:
   BinPack: UseBreakAfter
   BreakAfter: 1
+PackParameters:
+  BinPack: UseBreakAfter
+  BreakAfter: 1
