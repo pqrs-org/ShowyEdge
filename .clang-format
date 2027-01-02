@@ -15,3 +15,5 @@ PackArguments:
 PackParameters:
   BinPack: UseBreakAfter
   BreakAfter: 1
+KeepEmptyLines:
+  AtStartOfBlock: false
